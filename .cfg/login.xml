@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LoginConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Agreed>true</Agreed>
+  <Language>English</Language>
+  <LastUserName>shemaraj42@gmail.com</LastUserName>
+</LoginConfig>

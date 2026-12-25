@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<symbols>
+	<!-- Fortex FIX tag 167 SecurityType: FOR = Forex, CFD = CFD. Missing symbols default to FOR. -->
+	<symbol name="USD/JPY" type="FOR" />
+	<symbol name="EUR/USD" type="FOR" />
+	<symbol name="GBP/USD" type="FOR" />
+	<symbol name="USD/CHF" type="FOR" />
+	<symbol name="AUD/USD" type="FOR" />
+	<symbol name="USD/CAD" type="FOR" />
+	<symbol name="NZD/USD" type="FOR" />
+	<symbol name="EUR/JPY" type="FOR" />
+	<symbol name="GBP/JPY" type="FOR" />
+	<symbol name="EUR/GBP" type="FOR" />
+	<symbol name="XAU/USD" type="FOR" />
+	<symbol name="GCZ6" type="CFD" />
+	<symbol name="XAG/USD" type="FOR" />
+</symbols>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Private7 — справочник Latency (видимые настройки)</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d1b2a; --card:#112244; --text:#e8f1ff; --muted:#9bd0ff; --border:#3366aa; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.42; margin: 0; padding: 20px 24px 40px; max-width: 1180px; }
+    h1 { font-size: 1.42rem; margin: 0 0 8px; }
+    .nav { margin: 12px 0 20px; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 0.86rem; }
+    .nav a { color: #8ec5ff; margin-right: 12px; white-space: nowrap; }
+    h2 { font-size: 1.06rem; margin: 26px 0 10px; color: #ffdd88; border-bottom: 1px solid var(--border); padding-bottom: 4px; scroll-margin-top: 12px; }
+    h3 { font-size: 0.95rem; margin: 14px 0 6px; color: #cfe6ff; }
+    h3.block-title { font-size: 1rem; margin: 0 0 8px; color: #ffdd88; font-weight: 600; letter-spacing: 0.02em; }
+    .settings-block { margin: 18px 0 22px; padding: 14px 12px 4px; background: rgba(17,34,68,0.45); border: 1px solid var(--border); border-radius: 8px; scroll-margin-top: 12px; }
+    .settings-block > p.lead:first-of-type { margin-top: 0; }
+    h4.enum-inline { font-size: 0.88rem; margin: 12px 0 4px; color: #a8d4ff; font-weight: 600; }
+    p.lead { color: var(--muted); margin: 0 0 10px; font-size: 0.92rem; }
+    p.note { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; color: var(--muted); font-size: 0.86rem; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--card); color: #ffdd88; }
+    td.k { font-weight: 600; color: #cfe6ff; }
+    td.enum { font-family: Consolas, monospace; color: #b8e0ff; white-space: nowrap; }
+    code { background: #1a3050; padding: 0 4px; border-radius: 3px; font-size: 0.8em; }
+    ul.compact { margin: 4px 0 8px 18px; font-size: 0.86rem; }
+    .enum-block { margin: 0 0 16px; padding: 8px 10px 2px; background: rgba(17,34,68,0.55); border-left: 3px solid var(--border); border-radius: 0 6px 6px 0; }
+    @media print { body { background: #fff; color: #111; } th { background: #eee; } .nav { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Private7 — справочник <code>AlgoLatency</code> (как в окне настроек)</h1>
+  <p class="lead">Описаны только блоки и поля, которые <strong>могут появиться в дереве свойств</strong> у пользователя. Служебные свойства с <code>[Browsable(false)]</code> (например <code>SlotsCount</code>, <code>ExecutionControl</code>, <code>SlippageControl</code>), а также дубли «вторая нога» (<code>GapRules2</code>, <code>ExitRules2</code>, <code>Shifter2</code>, <code>SlowSpreadControl2</code>, <code>UseDifferentSettings</code>) в текст <strong>не включены</strong> — в типичной конфигурации их нет в UI.</p>
+  <p class="note"><strong>PDF:</strong> <code>Documentation/Private7-Settings-Guide.pdf</code> — при наличии открывается кнопкой «Settings guide»; иначе эта страница. Сохранить как PDF: <strong>Ctrl+P → Сохранить как PDF</strong>.</p>
+
+  <nav class="nav">
+    <a href="#root">Корень</a>
+    <a href="#abuse">AbuseControl</a>
+    <a href="#quotes">QuotesControl</a>
+    <a href="#session">SessionControl</a>
+    <a href="#type">Type / Hidden</a>
+    <a href="#vol">Volume1</a>
+    <a href="#shift">Shifter</a>
+    <a href="#filters">Deviation / Momentum / Volatility</a>
+    <a href="#spread">Spread / averaging</a>
+    <a href="#gap">GapRules</a>
+    <a href="#time">Тайминги / PnL</a>
+    <a href="#exit">ExitRules</a>
+    <a href="#flags">Флаги выхода</a>
+    <a href="#options">Options</a>
+    <a href="#tail">MinImpulse / StopPips</a>
+  </nav>
+
+  <h2 id="root">Корень AlgoLatency</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>Digits</code></td><td>Знаков после запятой символа → размер пункта <code>Point_</code>; база для гэпов и PnL в пунктах.</td></tr>
+      <tr><td class="k"><code>FastPriceMultipliers</code></td><td>Коэффициенты масштабирования быстрых цен (строка под мульти-слот/коннекторы).</td></tr>
+      <tr><td class="k"><code>MinTimeBetweenOpportunityOpenMs</code></td><td>Мин. пауза (мс) между <strong>открытиями</strong> по новой opportunity.</td></tr>
+      <tr><td class="k"><code>MinTimeBetweenOpportunityCloseAndOpenMs</code></td><td>Пауза (мс) после <strong>закрытия</strong> до следующего <strong>открытия</strong>.</td></tr>
+      <tr><td class="k"><code>AllowMultipleEntryOnSameGap</code></td><td>Разрешить несколько входов на одном и том же активном гэпе; выкл. — один вход на волну.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="abuse">AbuseControl</h2>
+  <p class="lead"><code>AlgoLatency.AbuseControl</code></p>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>WindowSeconds</code></td><td>Длина окна (сек), в котором считаются ордера.</td></tr>
+      <tr><td class="k"><code>MaximumOrders</code></td><td>Максимум ордеров за <code>WindowSeconds</code>; при превышении — временный запрет новых открытий.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="quotes">QuotesControl</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>MaximumPausePeriodSec</code></td><td>Нет тиков дольше этого времени → пауза котировок.</td></tr>
+      <tr><td class="k"><code>NoTradePeriodAfterPauseSec</code></td><td>После паузы не торговать указанное число секунд.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="session">SessionControl</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>InitialBalancePt</code></td><td>Стартовая эквити сессии (пункты).</td></tr>
+      <tr><td class="k"><code>UseEmergencyClose</code></td><td>Включить аварийную логику (расхождение числа ордеров стратегии и на брокере → состояние Emergency).</td></tr>
+      <tr><td class="k"><code>UseMaximumDrawdown</code></td><td>Включить лимит просадки от пика эквити.</td></tr>
+      <tr><td class="k"><code>MaximumDrawdownPercent</code></td><td>Просадка от максимума эквити, % (строка видна, если включён лимит).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="type">Type и режим Hidden</h2>
+  <p class="lead"><code>Type</code> — выпадающий список <strong>LatencyType</strong>. От него зависит, какие блоки ниже показываются.</p>
+  <table>
+    <thead><tr><th>Свойство / блок</th><th>Когда видно</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>Type</code></td><td>Всегда</td><td><strong>OneLeg</strong> — одна нога; <strong>Hidden</strong> — скрытый/хеджевый контур, появляются доп. блоки и часть полей скрывается (например фикс. TP в коде обнуляется при переключении).</td></tr>
+      <tr><td class="k"><code>HiddenToxicControl</code></td><td>Только при <code>Type = Hidden</code></td><td>Политика входа/выхода хеджа: <code>CycleEntry</code>, <code>HedgeExit</code>, <code>KeepHedgeOpenedTimes</code>, <code>ForceMarketOrderForOppExit</code> — значения списков см. ниже в этом же разделе.</td></tr>
+      <tr><td class="k"><code>Volume2</code></td><td>Только при <code>Type = Hidden</code></td><td>Вторая нога объёма: <strong>те же поля</strong>, что у <code>Volume1</code> (<code>Volume</code>, <code>Multiplier</code>, <code>UseDynamic</code>, <code>ContractSize</code>, <code>Leverage</code>, <code>MinVolume</code>, <code>MaxVolume</code>, <code>VolumeStep</code>), видимость строк зависит от режима объёма и <code>UseDynamic</code>.</td></tr>
+      <tr><td class="k"><code>MinLockDurationMs</code></td><td>Только при <code>Type = Hidden</code></td><td>Минимальное время удержания «лока» (мс).</td></tr>
+      <tr><td class="k"><code>DontCloseProfitIfGapActiveAtCross</code><br/><code>DontCloseLossIfGapActiveAtCross</code></td><td>Только при <code>Type = Hidden</code></td><td>Не закрывать плюс/минус при активном гэпе в сценарии «кросс».</td></tr>
+    </tbody>
+  </table>
+
+  <div class="enum-block">
+    <h4 class="enum-inline" id="enum-latency">LatencyType (<code>Type</code>)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">OneLeg</td><td>Одноногая латентность; без HiddenToxic, без Volume2 в UI.</td></tr>
+      <tr><td class="enum">Hidden</td><td>Скрытый/хеджевый режим; в UI появляются HiddenToxicControl, Volume2, MinLockDurationMs, флаги AtCross.</td></tr>
+    </tbody></table>
+    <h4 class="enum-inline" id="enum-hidden-cycle">HiddenCycleEntry (<code>CycleEntry</code> в HiddenToxicControl)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">AtFirstBroker</td><td>Цикл входа привязан к первому брокеру в цепочке.</td></tr>
+      <tr><td class="enum">Rolling</td><td>Скользящая/очередная логика выбора точки входа.</td></tr>
+      <tr><td class="enum">Any</td><td>Допускается вход с любого подходящего коннектора по правилам стратегии.</td></tr>
+      <tr><td class="enum">AtSecondBroker</td><td>Вход ориентирован на второго брокера.</td></tr>
+      <tr><td class="enum">Immediately</td><td>Немедленный старт цикла при выполнении условий.</td></tr>
+    </tbody></table>
+    <h4 class="enum-inline" id="enum-hidden-exit">HiddenHedgeExit (<code>HedgeExit</code>)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">AtFirstBroker</td><td>Закрытие хеджа в первую очередь на первом брокере.</td></tr>
+      <tr><td class="enum">Any</td><td>Допустим выход на любом подходящем коннекторе.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2 id="vol">Volume1</h2>
+  <p class="lead"><code>AlgoLatency.Volume1</code>. Режим <code>Mode</code> (Volume / Multiplier) в сетке обычно <strong>не показывается</strong> (<code>Browsable(false)</code>), но от него зависит, какие числовые поля видны.</p>
+  <table>
+    <thead><tr><th>Свойство</th><th>Когда видно</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>Volume</code></td><td>Режим объёма, не динамика</td><td>Фиксированный лот.</td></tr>
+      <tr><td class="k"><code>Multiplier</code></td><td>Режим множителя, не динамика</td><td>Множитель к базовому лоту.</td></tr>
+      <tr><td class="k"><code>UseDynamic</code></td><td>Если разрешено <code>AllowDynamic</code></td><td>Лот считается от контракта/плеча/лимитов.</td></tr>
+      <tr><td class="k"><code>ContractSize</code>, <code>Leverage</code></td><td>При <code>UseDynamic</code></td><td>Параметры динамического расчёта лота.</td></tr>
+      <tr><td class="k"><code>MinVolume</code>, <code>MaxVolume</code>, <code>VolumeStep</code></td><td>Обычно всегда в блоке</td><td>Ограничения и шаг округления лота.</td></tr>
+    </tbody>
+  </table>
+  <div class="enum-block">
+    <h4 class="enum-inline">VolumeControlMode (<code>Mode</code>; в сетке часто скрыт)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">Volume</td><td>Задать лот числом <code>Volume</code>.</td></tr>
+      <tr><td class="enum">Multiplier</td><td>Задать масштаб через <code>Multiplier</code> к базовому объёму.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2 id="shift">Shifter</h2>
+  <p class="lead"><code>AlgoLatency.Shifter</code> — сдвиг цен (ручной и авто). Поля <code>PeriodType</code> и <code>PriceMode</code> — выпадающие списки; значения — ниже.</p>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>ManualShiftBidPt</code> / <code>ManualShiftAskPt</code></td><td>Сдвиг bid/ask в пунктах без авто.</td></tr>
+      <tr><td class="k"><code>UseAutoShift</code></td><td>Включить авто-сдвиг по окну.</td></tr>
+      <tr><td class="k"><code>PeriodType</code>, <code>PriceMode</code></td><td>При авто-сдвиге: окно по тикам/времени/обоим; агрегация BidAsk или Median.</td></tr>
+      <tr><td class="k"><code>PeriodInTicks</code> / <code>PeriodMs</code></td><td>Размер окна (если тип не исключает тик/время).</td></tr>
+      <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера перед использованием.</td></tr>
+    </tbody>
+  </table>
+  <div class="enum-block">
+    <h4 class="enum-inline" id="enum-shifter-period">AutoShifterPeriodTypes (<code>PeriodType</code>)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">Ticks</td><td>Окно только в тиках (<code>PeriodInTicks</code>).</td></tr>
+      <tr><td class="enum">Time</td><td>Окно только по времени (<code>PeriodMs</code>).</td></tr>
+      <tr><td class="enum">Both</td><td>Должны выполняться оба ограничения (и тики, и время).</td></tr>
+    </tbody></table>
+    <h4 class="enum-inline" id="enum-shifter-price">AutoShifterPriceModes (<code>PriceMode</code>)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">BidAsk</td><td>Сдвиг/статистика по bid и ask отдельно.</td></tr>
+      <tr><td class="enum">Median</td><td>Опора на медиану цен в окне.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2 id="filters">Deviation, Momentum, Volatility</h2>
+  <p class="lead">В сетке свойств эти группы идут <strong>подряд</strong> (как на скриншоте: одинаковые имена полей повторяются — это <em>разные</em> блоки). Ниже каждый блок отделён заголовком; под ним — только его поля, затем расшифровка выпадающих списков. Показ блока — только при соответствующем флаге в <strong>Options</strong> (<code>Deviation</code> / <code>Momentum</code> / <code>Volatility</code>).</p>
+
+  <div class="settings-block" id="filters-deviation">
+    <h3 class="block-title">Deviation</h3>
+    <p class="lead"><code>AlgoLatency.Deviation</code> — отклонение текущей цены от среднего в окне; используется в фильтрах и при <code>GapSource = Deviation</code>.</p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PriceMode</code></td><td>Как считать цену в окне: отдельно bid/ask, bid/ask от mid, или только mid.</td></tr>
+        <tr><td class="k"><code>PeriodType</code></td><td>Окно: по тикам, по времени или оба ограничения.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Размер окна в тиках (если тип не «только время»).</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Размер окна в миллисекундах (если тип не «только тики»).</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Не использовать индикатор, пока буфер окна не заполнен.</td></tr>
+      </tbody>
+    </table>
+    <div class="enum-block">
+      <h4 class="enum-inline" id="enum-deviation"><code>PeriodType</code> и <code>PriceMode</code></h4>
+      <p class="lead" style="margin-bottom:6px;">Период (те же смыслы, что у Shifter): <strong>Ticks</strong> / <strong>Time</strong> / <strong>Both</strong>.</p>
+      <table><thead><tr><th class="enum">DeviationPriceModes</th><th>Смысл</th></tr></thead><tbody>
+        <tr><td class="enum">BidAsk</td><td>Отклонение по bid/ask.</td></tr>
+        <tr><td class="enum">BidAskFromMid</td><td>Отклонение bid/ask относительно mid.</td></tr>
+        <tr><td class="enum">Mid</td><td>Работа по mid-цене.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="settings-block" id="filters-momentum">
+    <h3 class="block-title">Momentum</h3>
+    <p class="lead"><code>AlgoLatency.Momentum</code> — импульс (изменение цены за окно); при <code>GapSource = Momentum</code> по этим рядам строится гэп.</p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PriceMode</code></td><td>Импульс по bid и ask отдельно или по медиане/mid в окне.</td></tr>
+        <tr><td class="k"><code>PeriodType</code></td><td>Окно: тики, время или оба.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Глубина окна в тиках (если не только время).</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Глубина в мс (если не только тики).</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера перед расчётом.</td></tr>
+      </tbody>
+    </table>
+    <div class="enum-block">
+      <h4 class="enum-inline" id="enum-momentum"><code>PeriodType</code> и <code>PriceMode</code></h4>
+      <table><thead><tr><th class="enum">MomentumPriceModes</th><th>Смысл</th></tr></thead><tbody>
+        <tr><td class="enum">BidAsk</td><td>Импульс по bid/ask.</td></tr>
+        <tr><td class="enum">Median</td><td>Импульс по медиане в окне.</td></tr>
+      </tbody></table>
+      <p class="lead" style="margin:8px 0 0;">Период: <strong>Ticks</strong> / <strong>Time</strong> / <strong>Both</strong> — как у Deviation и Shifter.</p>
+    </div>
+  </div>
+
+  <div class="settings-block" id="filters-volatility">
+    <h3 class="block-title">Volatility</h3>
+    <p class="lead"><code>AlgoLatency.Volatility</code> — два подблока: канал цены и усреднение для оценки волатильности.</p>
+
+    <h3 class="block-title" style="margin-top:14px; font-size:0.92rem; color:#cfe6ff;">Volatility — PriceChannel</h3>
+    <p class="lead"><code>AlgoLatency.Volatility.PriceChannel</code></p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PeriodType</code></td><td>Ширина канала: по тикам, по времени или оба условия.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Число тиков окна (если не только время).</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Интервал в мс (если не только тики).</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера.</td></tr>
+      </tbody>
+    </table>
+    <div class="enum-block">
+      <h4 class="enum-inline" id="enum-pricechannel">Значения <code>PeriodType</code> (PriceChannel)</h4>
+      <table><thead><tr><th class="enum">PriceChannelPeriodTypes</th><th>Смысл</th></tr></thead><tbody>
+        <tr><td class="enum">Ticks</td><td>Ширина канала по числу тиков.</td></tr>
+        <tr><td class="enum">Time</td><td>По миллисекундам.</td></tr>
+        <tr><td class="enum">Both</td><td>Оба ограничения.</td></tr>
+      </tbody></table>
+    </div>
+
+    <h3 class="block-title" style="margin-top:18px; font-size:0.92rem; color:#cfe6ff;">Volatility — Averaging</h3>
+    <p class="lead"><code>AlgoLatency.Volatility.Averaging</code> — окно усреднения для волатильности (отдельно от <code>SpreadAveraging</code> / <code>GapAveraging</code>).</p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PeriodType</code></td><td>Окно усреднения: тики, время или оба.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Тики окна.</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Миллисекунды окна.</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера.</td></tr>
+      </tbody>
+    </table>
+    <div class="enum-block">
+      <h4 class="enum-inline" id="enum-averager-vol">Значения <code>PeriodType</code> (Averaging)</h4>
+      <table><thead><tr><th class="enum">AveragerPeriodTypes</th><th>Смысл</th></tr></thead><tbody>
+        <tr><td class="enum">Ticks</td><td>Усреднять за последние N тиков.</td></tr>
+        <tr><td class="enum">Time</td><td>За интервал в мс.</td></tr>
+        <tr><td class="enum">Both</td><td>И тиковое, и временное окно.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <h2 id="spread">SpreadAveraging, GapAveraging, FastSpreadControl, SlowSpreadControl</h2>
+  <p class="lead">Четыре логических блока в дереве свойств; ниже — с тем же принципом: заголовок, затем поля блока.</p>
+
+  <div class="settings-block" id="spread-averaging-spread">
+    <h3 class="block-title">SpreadAveraging</h3>
+    <p class="lead"><code>AlgoLatency.SpreadAveraging</code> — сглаживание спреда по окну.</p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PeriodType</code></td><td>Окно: тики, время или оба.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Тики окна.</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Мс окна.</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="settings-block" id="spread-averaging-gap">
+    <h3 class="block-title">GapAveraging</h3>
+    <p class="lead"><code>AlgoLatency.GapAveraging</code> — сглаживание величины гэпа по окну (та же структура полей, что у SpreadAveraging).</p>
+    <table>
+      <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>PeriodType</code></td><td>Окно: тики, время или оба.</td></tr>
+        <tr><td class="k"><code>PeriodInTicks</code></td><td>Тики окна.</td></tr>
+        <tr><td class="k"><code>PeriodMs</code></td><td>Мс окна.</td></tr>
+        <tr><td class="k"><code>WaitingToBeFilled</code></td><td>Ждать заполнения буфера.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="enum-block" style="margin-bottom:18px;">
+    <h4 class="enum-inline" id="enum-averager">AveragerPeriodTypes (<code>SpreadAveraging</code> и <code>GapAveraging</code>)</h4>
+    <p class="lead" style="margin-top:0;">Одинаковые значения для обоих блоков усреднения выше.</p>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">Ticks</td><td>Усреднять за последние N тиков.</td></tr>
+      <tr><td class="enum">Time</td><td>За интервал в мс.</td></tr>
+      <tr><td class="enum">Both</td><td>И тиковое, и временное окно.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="settings-block" id="spread-controls">
+    <h3 class="block-title">FastSpreadControl и SlowSpreadControl</h3>
+    <p class="lead"><code>AlgoLatency.FastSpreadControl</code> / <code>SlowSpreadControl</code> — пороги по текущему и среднему спреду быстрой и медленной ноги.</p>
+    <table>
+      <thead><tr><th>Свойства</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>UseMaxSpread</code> + <code>MaxSpreadPt</code></td><td>Ограничить максимум текущего спреда (пт.).</td></tr>
+        <tr><td class="k"><code>UseMaxSpreadAv</code> + <code>MaxSpreadAvPt</code></td><td>Ограничить максимум среднего спреда (пт.).</td></tr>
+        <tr><td class="k"><code>UseMinSpread</code> + <code>MinSpreadPt</code></td><td>Минимум текущего спреда (пт.).</td></tr>
+        <tr><td class="k"><code>UseMinSpreadAv</code> + <code>MinSpreadAvPt</code></td><td>Минимум среднего спреда (пт.).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="gap">GapRules</h2>
+  <p class="lead">Один блок <code>GapRules</code> (не «2»). Поля close-ветки скрыты, пока <code>UseCloseGap</code> выключен. Ниже выпадающие списки разнесены по подзаголовкам — как отдельные смысловые группы в настройках.</p>
+  <table>
+    <thead><tr><th>Группа</th><th>Свойства</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td>Open</td><td><code>OpenGapMode</code>, <code>OpenGapSource</code>, <code>OpenGapModificatorSource</code>, <code>OpenGapModificatorCoef</code>, <code>OpenGap</code></td><td>Как считается гэп входа, из чего берётся сигнал, модификатор от спреда, порог в пт.</td></tr>
+      <tr><td>Open / норм.</td><td><code>OpenGapNormalization</code>, <code>OpenGapNormalized</code></td><td>Нормализация порога (если включена в Options и не скрыта служебно).</td></tr>
+      <tr><td>Open / подтв.</td><td><code>OpenGapConfirmationPeriodMs</code>, пороги подтверждения</td><td>Условие должно держаться в течение периода.</td></tr>
+      <tr><td>Close</td><td><code>UseCloseGap</code> и ниже</td><td>Те же идеи для <strong>выхода</strong> по гэпу: режим, источник, модификатор, <code>CloseGap</code>, задержка старта <code>CloseGapStartDelayMs</code>, нормализация, подтверждение.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="settings-block">
+    <h3 class="block-title">GapCalculationMode</h3>
+    <p class="lead">Поля <code>OpenGapMode</code> и <code>CloseGapMode</code> — один и тот же набор значений.</p>
+    <div class="enum-block">
+    <h4 class="enum-inline" id="enum-gap-mode">Значения списка</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">Regular</td><td>Стандартный расчёт гэпа между выбранными ценами.</td></tr>
+      <tr><td class="enum">Median</td><td>Опора на медиану в окне — устойчивее к выбросам.</td></tr>
+      <tr><td class="enum">BuyBidOrSellAskJumps</td><td>Акцент на скачках bid для buy / ask для sell (комбинированная логика скачков).</td></tr>
+      <tr><td class="enum">BuyAskOrSellBidJumps</td><td>Альтернативная комбинация сторон скачков для buy/sell.</td></tr>
+      <tr><td class="enum">BuyOrSellBidJumps</td><td>Скачки bid в контексте направления buy или sell.</td></tr>
+      <tr><td class="enum">BuyOrSellAskJumps</td><td>Скачки ask в контексте направления.</td></tr>
+    </tbody></table>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <h3 class="block-title">GapSource</h3>
+    <p class="lead">Поля <code>OpenGapSource</code> и <code>CloseGapSource</code> — откуда брать «быструю» и «медленную» величины для формулы гэпа.</p>
+    <div class="enum-block">
+    <h4 class="enum-inline" id="enum-gap-source">Значения списка</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">Price</td><td>В расчёт гэпа подставляются <strong>сдвинутые</strong> bid/ask быстрой и медленной ноги (как цены); затем результат переводится в пункты умножением на <code>PointInv_</code>. Это «классический» гэп по разнице котировок.</td></tr>
+      <tr><td class="enum">Deviation</td><td>
+        <p style="margin:0 0 6px;">Вместо уровней цен в формулу гэпа подставляются <strong>уже посчитанные отклонения</strong> bid и ask (в <strong>пунктах</strong>) для быстрой и медленной ноги: <code>FastBidDeviationPt</code> / <code>FastAskDeviationPt</code> и <code>SlowBidDeviationPt</code> / <code>SlowAskDeviationPt</code>. Если вторая нога идёт через сигнальные котировки, для «медленной» стороны берутся <code>SignalBidDeviationPt</code> / <code>SignalAskDeviationPt</code>.</p>
+        <p style="margin:0 0 6px;">Смысл чисел — тот же, что у блока <strong>AlgoLatency.Deviation</strong>: отклонение текущей цены (или mid) от скользящего среднего в окне по тикам/времени, режим цены <code>PriceMode</code> (bid/ask отдельно, от mid, только mid), опция <code>WaitingToBeFilled</code>. Выбранный <strong>OpenGapMode</strong> / <strong>CloseGapMode</strong> применяется к этим четырём величинам так же, как к ценам при <code>Price</code>, но <strong>без</strong> дополнительного шага «цена → пункты» — серии изначально в пунктах.</p>
+        <p style="margin:0 0 6px;"><strong>Обязательно</strong> включить <code>Options.Deviation</code> и заполнить настройки <code>Deviation</code>; иначе значения в буфере не обновляются, и гэп по отклонению не имеет смысла.</p>
+        <p style="margin:0;">Расшифровка значений <code>PeriodType</code> / <code>PriceMode</code> для отклонения — в блоке <a href="#filters-deviation">Deviation</a>.</p>
+      </td></tr>
+      <tr><td class="enum">Momentum</td><td>
+        <p style="margin:0 0 6px;">Аналогично <code>Deviation</code>, но в расчёт идут <strong>импульсы</strong> (разница текущей цены с ценой на другом конце окна), в пунктах: <code>FastBidMomentumPt</code>, <code>FastAskMomentumPt</code>, <code>SlowBidMomentumPt</code>, <code>SlowAskMomentumPt</code> или, при сигнальной ноге, <code>SignalBidMomentumPt</code> / <code>SignalAskMomentumPt</code>.</p>
+        <p style="margin:0 0 6px;">Поведение окна и стороны цены задаются блоком <strong>AlgoLatency.Momentum</strong>: <code>PeriodType</code> (тики / время / оба), <code>PeriodInTicks</code>, <code>PeriodMs</code>, <code>PriceMode</code> (отдельный импульс bid и ask или по медиане/mid в окне), <code>WaitingToBeFilled</code>. Режимы <strong>OpenGapMode</strong> / <strong>CloseGapMode</strong> строят сигнал гэпа из этих четырёх рядов <strong>в пунктах</strong>, без умножения на <code>PointInv_</code>.</p>
+        <p style="margin:0 0 6px;"><strong>Обязательно</strong> <code>Options.Momentum = true</code> и настроенный блок <code>Momentum</code>.</p>
+        <p style="margin:0;">Расшифровка <code>PeriodType</code> / <code>PriceMode</code> для импульса — в блоке <a href="#filters-momentum">Momentum</a>.</p>
+      </td></tr>
+    </tbody></table>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <h3 class="block-title">GapModificatorSource</h3>
+    <p class="lead">Поля <code>OpenGapModificatorSource</code> / <code>CloseGapModificatorSource</code> — что прибавлять/вычитать к гэпу вместе с коэффициентом <code>*ModificatorCoef</code>.</p>
+    <div class="enum-block">
+    <h4 class="enum-inline" id="enum-gap-mod">Значения списка</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">SlowSpread</td><td>К гэпу добавляется вклад текущего спреда медленной ноги (× коэффициент).</td></tr>
+      <tr><td class="enum">SlowSpreadAv</td><td>Вклад <strong>среднего</strong> спреда медленной ноги.</td></tr>
+      <tr><td class="enum">FastSpread</td><td>Текущий спред быстрой ноги.</td></tr>
+      <tr><td class="enum">FastSpreadAv</td><td>Средний спред быстрой ноги.</td></tr>
+    </tbody></table>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <h3 class="block-title">GapNormalizationMode</h3>
+    <p class="lead">Поля <code>OpenGapNormalization</code> / <code>CloseGapNormalization</code> — во что «делить» или к чему привязать порог при включённой нормализации гэпа в Options.</p>
+    <div class="enum-block">
+    <h4 class="enum-inline" id="enum-gap-norm">Значения списка</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">None</td><td>Без нормализации; нормализованные поля не используются.</td></tr>
+      <tr><td class="enum">BySlowSpread</td><td>Делить/масштабировать на текущий спред медленной ноги.</td></tr>
+      <tr><td class="enum">BySlowSpreadAv</td><td>На средний спред медленной ноги.</td></tr>
+      <tr><td class="enum">ByFastSpread</td><td>На текущий спред быстрой ноги.</td></tr>
+      <tr><td class="enum">ByFastSpreadAv</td><td>На средний спред быстрой ноги.</td></tr>
+      <tr><td class="enum">ByFastVolatility</td><td>На оценку волатильности быстрой стороны (из блока Volatility при включённом флаге).</td></tr>
+      <tr><td class="enum">BySlowVolatility</td><td>На волатильность медленной стороны.</td></tr>
+    </tbody></table>
+    </div>
+  </div>
+
+  <h2 id="time">MinDurationMs, TradeIntervalMs, ProfitNormalization, FixTP / FixSL</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Когда видно</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>MinDurationMs</code></td><td>Обычно в сетке</td><td>Мин. время жизни сделки (мс).</td></tr>
+      <tr><td class="k"><code>TradeIntervalMs</code></td><td>Обычно в сетке</td><td>Интервал между сделками (мс).</td></tr>
+      <tr><td class="k"><code>ProfitNormalization</code></td><td>При <code>Options.NormalizedProfit</code></td><td>К чему привязать нормализацию прибыли — выпадающий список; значения см. ниже в этом разделе.</td></tr>
+      <tr><td class="k"><code>FixTP</code>, <code>FixTpPlusSignal</code>, <code>FixSL</code></td><td>Не в режиме <code>Hidden</code> для TP/SL/плюс-сигнал</td><td>Фикс. TP/SL в пунктах на брокере; плюс-сигнал — добавить к TP текущий гэп (пт.).</td></tr>
+    </tbody>
+  </table>
+  <div class="enum-block">
+    <h4 class="enum-inline" id="enum-profit-norm">ProfitNormalizationMode (<code>ProfitNormalization</code>)</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">BySlowSpread</td><td>Нормализация прибыли к текущему спреду медленной ноги.</td></tr>
+      <tr><td class="enum">BySlowSpreadAv</td><td>К среднему спреду медленной ноги.</td></tr>
+      <tr><td class="enum">BySlowVolatility</td><td>К волатильности медленной стороны.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2 id="exit">ExitRules</h2>
+  <p class="lead">Поля <code>TakeProfitMode</code> и <code>StopLossMode</code> — выпадающие списки; расшифровка — под таблицей. Чекбоксы <code>UseNormalized*</code> видны, когда в интерфейсе доступна нормализация прибыли; в расчёте они учитываются только если включён <strong><code>Options.NormalizedProfit</code></strong> и по рынку можно посчитать делитель из <code>ProfitNormalization</code> (спред или волатильность медленной ноги &gt; 0).</p>
+  <p class="lead">Общий смысл нормализации: прибыль в пунктах делится на выбранный масштаб → получается «прибыль в кратностях спреда/волатильности». Тогда числа в полях TP/SL/BE/трейлинга можно задавать в тех же кратностях, чтобы настройки не «уплывали» при изменении спреда.</p>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>TakeProfitMode</code>, <code>TakeProfit</code></td><td>Режим отсчёта TP и числовой порог закрытия по прибыли.</td></tr>
+      <tr><td class="k"><code>UseNormalizedTakeProfit</code></td><td><strong>Вкл.</strong> — условие TP проверяется по <strong>нормализованной прибыли</strong> (пункты ÷ масштаб из <code>ProfitNormalization</code>); число в <code>TakeProfit</code> — не «голые пункты», а <strong>сколько «единиц масштаба»</strong> нужно набрать в плюс (например 2 ≈ «два средних спреда» при режиме по среднему спреду). <strong>Выкл.</strong> — сравнение идёт с прибылью в обычных пунктах, <code>TakeProfit</code> в пунктах.</td></tr>
+      <tr><td class="k"><code>StopLossMode</code>, <code>StopLoss</code></td><td>Режим отсчёта SL и величина стопа по убытку.</td></tr>
+      <tr><td class="k"><code>UseNormalizedStopLoss</code></td><td><strong>Вкл.</strong> — порог <code>StopLoss</code> и поправки к нему считаются в <strong>нормализованных единицах</strong> того же масштаба, что задаёт <code>ProfitNormalization</code>: при <code>IncreaseStopLossBySpread</code> к порогу добавляется вклад спреда медленной ноги, уже переведённый в эти единицы; при <code>StopLossMode = FromSignal</code> из порога вычитается проскальзывание открытия — тоже в нормализованном виде. Так SL можно мыслить «в долях текущего/среднего спреда или волатильности», синхронно с TP. <strong>Выкл.</strong> — <code>StopLoss</code>, спред и проскальзывание только в сырых пунктах.</td></tr>
+      <tr><td class="k"><code>IncreaseStopLossBySpread</code></td><td>Расширить порог SL на величину спреда (в пунктах или в нормализованных единицах — см. <code>UseNormalizedStopLoss</code>).</td></tr>
+      <tr><td class="k"><code>UseBreakeven</code>, <code>BreakevenTrigger</code>, <code>Breakeven</code></td><td>Включить перенос стопа в безубыток; при какой прибыли сработать триггер и насколько подтянуть «защитный» уровень убытка после срабатывания.</td></tr>
+      <tr><td class="k"><code>UseNormalizedBreakeven</code></td><td>Виден при включённом безубытке. <strong>Вкл.</strong> — условие «пора подтягивать стоп в BE» (<code>BreakevenTrigger</code>) проверяется по <strong>нормализованной прибыли</strong> (кратности масштаба из <code>ProfitNormalization</code>), а не по сырым пунктам; дальнейшие проверки уровня после срабатывания BE в движке тоже завязаны на нормализованную прибыль, пока флаг включён. Число в <code>Breakeven</code> по-прежнему задаёт отступ защитного уровня в <strong>пунктах</strong> относительно текущей прибыли при подтягивании. <strong>Выкл.</strong> — и триггер, и сравнения в пунктах.</td></tr>
+      <tr><td class="k"><code>UseTrailingStop</code>, <code>TrailingStart</code>, <code>TrailingStop</code></td><td>Трейлинг: при достижении прибыли <code>TrailingStart</code> подтягивается защитный уровень на расстоянии <code>TrailingStop</code> от текущей прибыли.</td></tr>
+      <tr><td class="k"><code>UseNormalizedTrailing</code></td><td>Виден при включённом трейлинге. <strong>Вкл.</strong> — <code>TrailingStart</code> задаётся в <strong>нормализованной прибыли</strong> (кратности масштаба из <code>ProfitNormalization</code>); после включения трейла проверка выхода по защитному уровню трейла тоже может опираться на нормализованную прибыль. <code>TrailingStop</code> при подтягивании «пола» от текущей прибыли в расчёте остаётся в <strong>пунктах</strong>. <strong>Выкл.</strong> — и старт трейла, и выход по трейлу в пунктах.</td></tr>
+    </tbody>
+  </table>
+  <div class="enum-block">
+    <h4 class="enum-inline" id="enum-tp-mode">TakeProfitMode</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">FromEntry</td><td>TP отсчитывается от цены входа в позицию.</td></tr>
+      <tr><td class="enum">FromSignal</td><td>TP отсчитывается от уровня/момента сигнала (гэп, триггер).</td></tr>
+    </tbody></table>
+    <h4 class="enum-inline" id="enum-sl-mode">StopLossMode</h4>
+    <table><thead><tr><th class="enum">Значение</th><th>Смысл</th></tr></thead><tbody>
+      <tr><td class="enum">FromSignal</td><td>SL от силы/положения сигнала.</td></tr>
+      <tr><td class="enum">FromEntry</td><td>SL от цены входа.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2 id="flags">Флаги закрытия и выхода</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>DontCloseProfitIfGapActive</code> / <code>DontCloseLossIfGapActive</code></td><td>Не закрывать плюс/минус, пока активен входной гэп.</td></tr>
+      <tr><td class="k"><code>ForceMarketOrderForExitAll</code></td><td>Рыночные заявки при массовом выходе.</td></tr>
+      <tr><td class="k"><code>TakeProfitClose</code></td><td>Вместо рыночного закрытия — ускоренный выход через правку TP у цены (см. описание в модели).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="options">Options</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>NormalizedGap</code></td><td>Показать нормализацию в <code>GapRules</code>.</td></tr>
+      <tr><td class="k"><code>NormalizedProfit</code></td><td>Показать нормализацию прибыли / <code>ProfitNormalization</code> / часть <code>ExitRules</code>.</td></tr>
+      <tr><td class="k"><code>Deviation</code> / <code>Momentum</code> / <code>Volatility</code></td><td>Показать и использовать соответствующие блоки фильтров.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="tail">MinImpulse, StopPipsOrders</h2>
+  <table>
+    <thead><tr><th>Свойство</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><code>MinImpulse</code></td><td>Мин. импульс быстрых котировок (пт.) — отсекать микродвижения.</td></tr>
+      <tr><td class="k"><code>StopPipsOrders</code></td><td>Порог отката прибыли (trailing profit rollback / stop_pips_orders).</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note" style="margin-top:20px;">Блоки <code>GapRules2</code>, <code>ExitRules2</code>, <code>Shifter2</code>, <code>SlowSpreadControl2</code>, <code>UseDifferentSettings</code>, а также <code>ExecutionControl</code> / <code>SlippageControl</code> / <code>SlotsCount</code> в инструкцию не включены: в стандартном дереве свойств они не отображаются пользователю.</p>
+</body>
+</html>

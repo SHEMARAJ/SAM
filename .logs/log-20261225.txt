@@ -1,0 +1,107 @@
+2026-12-25 00:00:47.976 [INF]  CcxtExchangeList prepared: 95 exchanges
+2026-12-25 00:01:16.878 [ERR]  === 2026-12-25 00:01:16.796 | Source: Unobserved Task ===
+[0] Type: System.AggregateException
+[0] Message: A Task's exception(s) were not observed either by Waiting on the Task or accessing its Exception property. As a result, the unobserved exception was rethrown by the finalizer thread. (Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..)
+[0] Source: 
+[0] TargetSite: 
+[0] StackTrace:
+
+--------------------------------------------------------------------------------
+[1] Type: System.IO.IOException
+[1] Message: Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+[1] Source: System.Net.Sockets
+[1] TargetSite: Void ThrowException(System.Net.Sockets.SocketError, System.Threading.CancellationToken)
+[1] StackTrace:
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadLineAsyncInternal(CancellationToken cancellationToken)
+--------------------------------------------------------------------------------
+[2] Type: System.Net.Sockets.SocketException
+[2] Message: The I/O operation has been aborted because of either a thread exit or an application request.
+[2] Source: 
+[2] TargetSite: 
+[2] StackTrace:
+
+--------------------------------------------------------------------------------
+
+2026-12-25 00:02:04.361 [ERR]  === 2026-12-25 00:02:04.360 | Source: Unobserved Task ===
+[0] Type: System.AggregateException
+[0] Message: A Task's exception(s) were not observed either by Waiting on the Task or accessing its Exception property. As a result, the unobserved exception was rethrown by the finalizer thread. (Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..)
+[0] Source: 
+[0] TargetSite: 
+[0] StackTrace:
+
+--------------------------------------------------------------------------------
+[1] Type: System.IO.IOException
+[1] Message: Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+[1] Source: System.Net.Sockets
+[1] TargetSite: Void ThrowException(System.Net.Sockets.SocketError, System.Threading.CancellationToken)
+[1] StackTrace:
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadLineAsyncInternal(CancellationToken cancellationToken)
+--------------------------------------------------------------------------------
+[2] Type: System.Net.Sockets.SocketException
+[2] Message: The I/O operation has been aborted because of either a thread exit or an application request.
+[2] Source: 
+[2] TargetSite: 
+[2] StackTrace:
+
+--------------------------------------------------------------------------------
+
+2026-12-25 00:07:56.662 [INF]  CcxtExchangeList prepared: 95 exchanges
+2026-12-25 00:08:54.804 [ERR]  === 2026-12-25 00:08:54.776 | Source: Unobserved Task ===
+[0] Type: System.AggregateException
+[0] Message: A Task's exception(s) were not observed either by Waiting on the Task or accessing its Exception property. As a result, the unobserved exception was rethrown by the finalizer thread. (Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..)
+[0] Source: 
+[0] TargetSite: 
+[0] StackTrace:
+
+--------------------------------------------------------------------------------
+[1] Type: System.IO.IOException
+[1] Message: Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+[1] Source: System.Net.Sockets
+[1] TargetSite: Void ThrowException(System.Net.Sockets.SocketError, System.Threading.CancellationToken)
+[1] StackTrace:
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadLineAsyncInternal(CancellationToken cancellationToken)
+--------------------------------------------------------------------------------
+[2] Type: System.Net.Sockets.SocketException
+[2] Message: The I/O operation has been aborted because of either a thread exit or an application request.
+[2] Source: 
+[2] TargetSite: 
+[2] StackTrace:
+
+--------------------------------------------------------------------------------
+
+2026-12-25 00:10:16.379 [ERR]  === 2026-12-25 00:10:16.379 | Source: Unobserved Task ===
+[0] Type: System.AggregateException
+[0] Message: A Task's exception(s) were not observed either by Waiting on the Task or accessing its Exception property. As a result, the unobserved exception was rethrown by the finalizer thread. (Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..)
+[0] Source: 
+[0] TargetSite: 
+[0] StackTrace:
+
+--------------------------------------------------------------------------------
+[1] Type: System.IO.IOException
+[1] Message: Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+[1] Source: System.Net.Sockets
+[1] TargetSite: Void ThrowException(System.Net.Sockets.SocketError, System.Threading.CancellationToken)
+[1] StackTrace:
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.IO.StreamReader.ReadBufferAsync(CancellationToken cancellationToken)
+   at System.IO.StreamReader.ReadLineAsyncInternal(CancellationToken cancellationToken)
+--------------------------------------------------------------------------------
+[2] Type: System.Net.Sockets.SocketException
+[2] Message: The I/O operation has been aborted because of either a thread exit or an application request.
+[2] Source: 
+[2] TargetSite: 
+[2] StackTrace:
+
+--------------------------------------------------------------------------------
+
+2026-12-25 20:36:34.285 [INF]  CcxtExchangeList prepared: 95 exchanges
